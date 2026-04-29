@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spiced Poppadoms | Order Now</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #fff4e6, #ffe0cc);
+        }
+
+        /* Header */
+        header {
+            background: #7b1e1e;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 28px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        /* Container */
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 40px auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        /* Products Section */
+        .products {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .products h2 {
+            margin-bottom: 20px;
+            color: #7b1e1e;
+        }
+
+        .product {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .product input {
+            width: 70px;
+            padding: 8px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            text-align: center;
+        }
+
+        /* Form Section */
+        .form-section {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .form-section h2 {
+            margin-bottom: 20px;
+            color: #7b1e1e;
+        }
+
+        .form-section input,
+        .form-section textarea,
+        .form-section select {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #ff5722;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #e64a19;
+        }
+
+        /* Summary */
+        .summary {
+            margin-top: 20px;
+            padding: 15px;
+            background: #fff0e6;
+            border-radius: 10px;
+        }
+
+        .total {
+            font-weight: bold;
+            font-size: 18px;
+            margin-top: 10px;
+            color: #d84315;
+        }
+
+        /* Responsive */
+        @media(max-width:768px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        🌶️ Spiced Poppadoms – Order Fresh & Crispy
+    </header>
+
+    <div class="container">
+
+        <!-- Products -->
+        <div class="products">
+            <h2>Select Your Poppadoms</h2>
+
+            <div class="product">
+                <span>Classic Spiced (₹60)</span>
+                <input type="number" min="0" value="0" data-price="60">
+            </div>
+
+            <div class="product">
+                <span>Extra Masala (₹80)</span>
+                <input type="number" min="0" value="0" data-price="80">
+            </div>
+
+            <div class="product">
+                <span>Chilli Blast (₹90)</span>
+                <input type="number" min="0" value="0" data-price="90">
+            </div>
+
+            <div class="product">
+                <span>Cheese & Spice (₹110)</span>
+                <input type="number" min="0" value="0" data-price="110">
+            </div>
+
+            <div class="summary">
+                <div><strong>Order Summary</strong></div>
+                <div class="total">Total: ₹0</div>
+            </div>
+        </div>
+
+        <!-- Customer Form -->
+        <div class="form-section">
+            <h2>Delivery Details</h2>
+
+            <input type="text" placeholder="Full Name" required>
+            <input type="tel" placeholder="Phone Number" required>
+            <input type="text" placeholder="Delivery Address" required>
+
+            <select>
+                <option>Select Spice Level</option>
+                <option>Mild</option>
+                <option>Medium</option>
+                <option>Extra Spicy</option>
+            </select>
+
+            <textarea rows="4" placeholder="Special Instructions"></textarea>
+
+            <button onclick="placeOrder()">Place Order</button>
+        </div>
+
+    </div>
+
+    <script>
+        const inputs = document.querySelectorAll('.product input');
+        const totalDisplay = document.querySelector('.total');
+
+        function calculateTotal() {
+            let total = 0;
+            inputs.forEach(input => {
+                total += input.value * input.dataset.price;
+            });
+            totalDisplay.textContent = "Total: ₹" + total;
+        }
+
+        inputs.forEach(input => {
+            input.addEventListener('input', calculateTotal);
+        });
+
+        function placeOrder() {
+            alert("Thank you for ordering Spiced Poppadoms! 🌶️🥟");
+        }
+    </script>
+
+</body>
+
+</html>

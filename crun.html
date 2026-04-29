@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crunchlieis | Order Now</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #fff5ec, #ffe6cc);
+        }
+
+        /* Header */
+        header {
+            background: #4e342e;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 26px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        /* Container */
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 40px auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        /* Products Section */
+        .products {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .products h2 {
+            margin-bottom: 25px;
+            color: #4e342e;
+        }
+
+        .product {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .product input {
+            width: 70px;
+            padding: 6px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            text-align: center;
+        }
+
+        /* Form Section */
+        .form-section {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-section h2 {
+            margin-bottom: 20px;
+            color: #4e342e;
+        }
+
+        .form-section input,
+        .form-section textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #ff6f00;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #e65100;
+        }
+
+        /* Summary */
+        .summary {
+            margin-top: 20px;
+            padding: 15px;
+            background: #fff3e0;
+            border-radius: 10px;
+            font-size: 15px;
+        }
+
+        .total {
+            margin-top: 10px;
+            font-weight: bold;
+            font-size: 18px;
+            color: #d84315;
+        }
+
+        /* Responsive */
+        @media(max-width:768px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        🍪 Crunchlieis – Fresh & Crunchy
+    </header>
+
+    <div class="container">
+
+        <!-- Products -->
+        <div class="products">
+            <h2>Select Your Favorites</h2>
+
+            <div class="product">
+                <span>Classic Crunch (₹120)</span>
+                <input type="number" min="0" value="0" data-price="120">
+            </div>
+
+            <div class="product">
+                <span>Chocolate Blast (₹150)</span>
+                <input type="number" min="0" value="0" data-price="150">
+            </div>
+
+            <div class="product">
+                <span>Almond Delight (₹180)</span>
+                <input type="number" min="0" value="0" data-price="180">
+            </div>
+
+            <div class="product">
+                <span>Caramel Crunch (₹160)</span>
+                <input type="number" min="0" value="0" data-price="160">
+            </div>
+
+            <div class="summary">
+                <div>Order Summary:</div>
+                <div class="total">Total: ₹0</div>
+            </div>
+        </div>
+
+        <!-- Customer Form -->
+        <div class="form-section">
+            <h2>Customer Details</h2>
+
+            <input type="text" placeholder="Full Name" required>
+            <input type="tel" placeholder="Phone Number" required>
+            <input type="email" placeholder="Email Address">
+            <input type="text" placeholder="Delivery Address" required>
+            <textarea rows="4" placeholder="Special Instructions"></textarea>
+
+            <button onclick="placeOrder()">Place Order</button>
+        </div>
+    </div>
+
+    <script>
+        const inputs = document.querySelectorAll('.product input');
+        const totalDisplay = document.querySelector('.total');
+
+        function calculateTotal() {
+            let total = 0;
+            inputs.forEach(input => {
+                total += input.value * input.dataset.price;
+            });
+            totalDisplay.textContent = "Total: ₹" + total;
+        }
+
+        inputs.forEach(input => {
+            input.addEventListener('input', calculateTotal);
+        });
+
+        function placeOrder() {
+            alert("Thank you for ordering from Crunchlieis! 🍪");
+        }
+    </script>
+
+</body>
+
+</html>

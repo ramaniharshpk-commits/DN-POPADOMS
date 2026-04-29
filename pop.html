@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Popadoms Order Page</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #fff8f0;
+        }
+
+        /* Header */
+        header {
+            background: #8B0000;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        /* Container */
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 40px auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        /* Product Section */
+        .products {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .products h2 {
+            margin-bottom: 20px;
+            color: #8B0000;
+        }
+
+        .product-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .product-item input {
+            width: 60px;
+            padding: 5px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        /* Form Section */
+        .order-form {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .order-form h2 {
+            margin-bottom: 20px;
+            color: #8B0000;
+        }
+
+        .order-form input,
+        .order-form textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #8B0000;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #a80000;
+        }
+
+        /* Order Summary */
+        .summary {
+            margin-top: 20px;
+            padding: 15px;
+            background: #fff3e6;
+            border-radius: 10px;
+            font-size: 14px;
+        }
+
+        /* Responsive */
+        @media(max-width:768px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        🥟 Popadoms Order Now
+    </header>
+
+    <div class="container">
+
+        <!-- Product Section -->
+        <div class="products">
+            <h2>Select Popadoms</h2>
+
+            <div class="product-item">
+                <label>Plain Popadoms (₹50)</label>
+                <input type="number" min="0" placeholder="0">
+            </div>
+
+            <div class="product-item">
+                <label>Masala Popadoms (₹70)</label>
+                <input type="number" min="0" placeholder="0">
+            </div>
+
+            <div class="product-item">
+                <label>Cheese Popadoms (₹90)</label>
+                <input type="number" min="0" placeholder="0">
+            </div>
+
+            <div class="summary">
+                <strong>Order Summary:</strong><br>
+                Your selected items will appear here.
+            </div>
+        </div>
+
+        <!-- Order Form -->
+        <div class="order-form">
+            <h2>Customer Details</h2>
+
+            <input type="text" placeholder="Full Name" required>
+            <input type="tel" placeholder="Phone Number" required>
+            <input type="text" placeholder="Delivery Address" required>
+            <textarea rows="4" placeholder="Additional Instructions"></textarea>
+
+            <button>Place Order</button>
+        </div>
+
+    </div>
+
+</body>
+
+</html>
